@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oliveboard Mentor — Satish Sir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="glow-orb glow-1"></div>
+    <div class="glow-orb glow-2"></div>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <span class="brand-name">Oliveboard</span>
+            <span class="brand-divider">|</span>
+            <span class="brand-product">Mentor AI</span>
+        </div>
+        <div class="nav-badge">
+            <span class="pulse-dot"></span>
+            <span>Live</span>
+        </div>
+    </nav>
+
+    <main class="main-wrapper">
+        <div class="card">
+
+            <div class="avatar-section">
+                <div class="avatar-ring">
+                    <div class="avatar-ring-inner">
+                        <div class="avatar-face" id="avatarFace">
+                            <span>S</span>
+                        </div>
+                    </div>
+                    <div class="wave-ring r1" id="wave1"></div>
+                    <div class="wave-ring r2" id="wave2"></div>
+                    <div class="wave-ring r3" id="wave3"></div>
+                </div>
+
+                <div class="mentor-info">
+                    <h1 class="mentor-name">Satish Sir</h1>
+                    <p class="mentor-role">Senior Faculty &nbsp;·&nbsp; Oliveboard</p>
+                    <div class="mentor-tags">
+                        <span class="tag">RBI Mentor</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RAG Thinking Progress Bar -->
+            <div class="rag-thinking-bar" id="ragThinkingBar"></div>
+
+            <div class="visualizer-wrapper">
+                <div class="visualizer" id="visualizer">
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+
+            <div class="status-pill" id="statusPill">
+                <span class="status-icon" id="statusIcon">○</span>
+                <span id="status">Ready to connect</span>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="startBtn" onclick="startSession()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" fill="currentColor"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Start Call
+                </button>
+                <button class="btn btn-danger" id="stopBtn" onclick="stopSession()" style="display:none;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor"/>
+                    </svg>
+                    End Call
+                </button>
+            </div>
+
+            <div class="info-chips">
+                <div class="chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Available 24×7
+                </div>
+                <div class="chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Knowledge-Powered
+                </div>
+                <div class="chip">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.19h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.08-1.08a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Voice AI
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tips-bar">
+            <div class="tip-label">TIP</div>
+            <div class="tip-text" id="tipText">Ask Satish Sir about exam syllabus, cut-offs, or study strategy.</div>
+        </div>
+    </main>
+
+    <div class="debug-console" id="debug"></div>
+
+    <script>
+        // ── Debug mode (append ?debug to URL) ──────────────────────────────
+        if (location.search.includes('debug')) document.body.classList.add('show-debug');
+
+        // ── Rotating tips ──────────────────────────────────────────────────
+        const tips = [
+            "Ask Satish Sir about exam syllabus, cut-offs, or study strategy.",
+            "Try: 'How many hours should I study daily?'",
+            "Ask about the difference between Prelims and Mains syllabus.",
+            "Say 'Explain Seating Arrangement tricks' for Reasoning tips.",
+            "Ask Satish Sir for topic-wise preparation tips.",
+        ];
+        let tipIdx = 0;
+        setInterval(() => {
+            tipIdx = (tipIdx + 1) % tips.length;
+            const el = document.getElementById('tipText');
+            el.style.opacity = 0;
+            setTimeout(() => { el.textContent = tips[tipIdx]; el.style.opacity = 1; }, 300);
+        }, 6000);
+
+        // ── State machine ──────────────────────────────────────────────────
+        let currentState = 'idle';
+        const STATES = {
+            idle:      { text: 'Ready to connect',           cls: '',           icon: '○' },
+            connecting:{ text: 'Connecting...',              cls: 'connecting', icon: '◌' },
+            listening: { text: 'Listening...',               cls: 'listening',  icon: '◉' },
+            speaking:  { text: 'Satish Sir is speaking...', cls: 'speaking',   icon: '▶' },
+            connected: { text: 'Connected! Say Hello.',      cls: 'listening',  icon: '◉' },
+            thinking:  { text: 'Looking up your answer...', cls: 'thinking',   icon: '⟳' },
+        };
+
+        function setState(state) {
+            currentState = state;
+            const s = STATES[state] || STATES.idle;
+            document.getElementById('status').textContent    = s.text;
+            document.getElementById('statusIcon').textContent = s.icon;
+
+            const pill = document.getElementById('statusPill');
+            pill.className = 'status-pill' + (s.cls ? ' ' + s.cls : '');
+
+            const face = document.getElementById('avatarFace');
+            const waves = ['wave1','wave2','wave3'].map(id => document.getElementById(id));
+
+            face.classList.toggle('speaking', state === 'speaking');
+            waves.forEach((w, i) => {
+                w.classList.toggle('active',
+                    state === 'speaking' ||
+                    (state === 'listening' && i === 0) ||
+                    (state === 'connected' && i === 0)
+                );
+            });
+
+            // Show/hide the RAG thinking bar
+            const bar = document.getElementById('ragThinkingBar');
+            bar.classList.toggle('active', state === 'thinking');
+        }
+
+        function log(msg) {
+            console.log(msg);
+            const d = document.getElementById('debug');
+            d.innerHTML += msg + '<br>';
+            d.scrollTop = d.scrollHeight;
+        }
+
+        // ── Audio engine ───────────────────────────────────────────────────
+        let socket, audioContext, processor, input, globalStream;
+        let audioQueue = [], nextPlayTime = 0, isPlaying = false;
+        let prevState = 'connected'; // state to restore after "thinking"
+
+        function handleAudioChunk(b64) {
+            audioQueue.push(b64);
+            if (!isPlaying) { isPlaying = true; scheduleNextChunk(); }
+        }
+
+        async function scheduleNextChunk() {
+            if (audioQueue.length === 0) {
+                isPlaying = false;
+                setState('listening');
+                animateVisualizer(false);
+                return;
+            }
+            setState('speaking');
+            animateVisualizer(true);
+            const b64 = audioQueue.shift();
+            try {
+                const bin = atob(b64);
+                const u8  = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i) & 0xFF;
+
+                const samples = Math.floor(u8.length / 2);
+                const f32 = new Float32Array(samples);
+                const dv  = new DataView(u8.buffer);
+                for (let i = 0; i < samples; i++) f32[i] = dv.getInt16(i * 2, true) / 32768.0;
+
+                const buf = audioContext.createBuffer(1, samples, 24000);
+                buf.getChannelData(0).set(f32);
+
+                const src  = audioContext.createBufferSource();
+                const gain = audioContext.createGain();
+                src.buffer = buf;
+                gain.gain.value = 1.2;
+                src.connect(gain);
+                gain.connect(audioContext.destination);
+
+                if (nextPlayTime < audioContext.currentTime) nextPlayTime = audioContext.currentTime;
+                src.start(nextPlayTime);
+                nextPlayTime += buf.duration;
+
+                const delay = Math.max(0, (nextPlayTime - audioContext.currentTime) * 1000 - 50);
+                setTimeout(scheduleNextChunk, delay);
+            } catch (err) {
+                log('❌ Audio: ' + err.message);
+                setTimeout(scheduleNextChunk, 100);
+            }
+        }
+
+        // ── Session ────────────────────────────────────────────────────────
+        async function startSession() {
+            setState('connecting');
+            document.getElementById('startBtn').style.display  = 'none';
+            document.getElementById('stopBtn').style.display   = 'inline-flex';
+
+            let clientId = localStorage.getItem('oliveboard_client_id');
+            if (!clientId) {
+                clientId = 'user_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('oliveboard_client_id', clientId);
+            }
+
+            audioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+            if (audioContext.state === 'suspended') await audioContext.resume();
+            nextPlayTime = audioContext.currentTime;
+
+            const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            socket = new WebSocket(`${proto}//${location.host}/ws/${clientId}`);
+
+            socket.onopen  = async () => { setState('connected'); startRecording(); };
+            socket.onerror = e => log('❌ WS: ' + e);
+            socket.onclose = () => log('🔌 Disconnected');
+
+            socket.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+
+                switch (data.event) {
+                    case 'interrupt':
+                        // Clear audio queue + reset playback
+                        audioQueue = [];
+                        nextPlayTime = audioContext.currentTime + 0.05;
+                        isPlaying = false;
+                        setState('listening');
+                        animateVisualizer(false);
+                        break;
+
+                    case 'audio':
+                        // Hide thinking bar as soon as audio arrives
+                        if (currentState === 'thinking') setState('speaking');
+                        handleAudioChunk(data.payload);
+                        break;
+
+                    case 'rag_status':
+                        if (data.payload === 'thinking') {
+                            // RAG is taking >3s — tell user we're working on it
+                            prevState = currentState;
+                            setState('thinking');
+                            log('⟳ RAG: searching knowledge base...');
+                        } else if (data.payload === 'done') {
+                            // RAG finished — revert to previous non-thinking state
+                            if (currentState === 'thinking') setState(prevState || 'listening');
+                        } else if (data.payload === 'cancelled') {
+                            if (currentState === 'thinking') setState('listening');
+                        }
+                        break;
+
+                    default:
+                        break;
+                }
+            };
+        }
+
+        async function startRecording() {
+            try {
+                globalStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        channelCount: 1, sampleRate: 24000,
+                        echoCancellation: true, noiseSuppression: true, autoGainControl: true
+                    }
+                });
+                input     = audioContext.createMediaStreamSource(globalStream);
+                processor = audioContext.createScriptProcessor(4096, 1, 1);
+
+                processor.onaudioprocess = (e) => {
+                    const raw = e.inputBuffer.getChannelData(0);
+                    const i16 = new Int16Array(raw.length);
+                    for (let i = 0; i < raw.length; i++) {
+                        const s = Math.max(-1, Math.min(1, raw[i]));
+                        i16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                    }
+                    let bin = '';
+                    const bytes = new Uint8Array(i16.buffer);
+                    for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+                    if (socket.readyState === WebSocket.OPEN)
+                        socket.send(JSON.stringify({ event: 'media', payload: btoa(bin) }));
+                };
+
+                input.connect(processor);
+                processor.connect(audioContext.destination);
+                log('🎤 Recording started');
+            } catch (err) {
+                log('❌ Mic: ' + err.message);
+            }
+        }
+
+        function stopSession() {
+            if (socket) socket.close();
+            if (globalStream) globalStream.getTracks().forEach(t => t.stop());
+            if (audioContext) audioContext.close();
+            location.reload();
+        }
+
+        // ── Visualizer ─────────────────────────────────────────────────────
+        function animateVisualizer(active) {
+            document.querySelectorAll('.bar').forEach(bar => {
+                bar.style.height  = active ? (Math.random() * 52 + 6) + 'px' : '4px';
+                bar.style.opacity = active ? (0.5 + Math.random() * 0.5).toString() : '0.2';
+            });
+        }
+
+        setInterval(() => {
+            if (currentState === 'listening' || currentState === 'idle' || currentState === 'connected') {
+                document.querySelectorAll('.bar').forEach(bar => {
+                    bar.style.height  = (Math.random() * 7 + 3) + 'px';
+                    bar.style.opacity = '0.18';
+                });
+            }
+            // Gentle thinking visualizer pulse
+            if (currentState === 'thinking') {
+                document.querySelectorAll('.bar').forEach((bar, i) => {
+                    const t = Date.now() / 800 + i * 0.4;
+                    bar.style.height  = (5 + Math.sin(t) * 8) + 'px';
+                    bar.style.opacity = '0.3';
+                });
+            }
+        }, 250);
+    </script>
+</body>
+</html>
