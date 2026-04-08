@@ -1,4 +1,4 @@
-# Oliveboard Mentor — Production Requirements
+# Rex — Production Requirements
 # Python 3.11+
 
 # Web framework

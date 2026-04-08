@@ -1,7 +1,10 @@
-# .gitignore
-__pycache__/
-*.pyc
-*.pkl
 .env
-*.csv
-.DS_Store
+rag_analytics.csv
+chroma_db/
+chroma_hyde/
+chroma_parents/
+*.pkl
+__pycache__/
+venv/
+.python-version
+data/

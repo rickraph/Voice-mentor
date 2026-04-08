@@ -1,5 +1,5 @@
 """
-Oliveboard Mentor — Knowledge Base Ingestion
+Rex — Knowledge Base Ingestion
 Run this once to build all RAG indexes from your PDFs.
 
 What it builds:
@@ -18,7 +18,7 @@ import time
 from rag_engine import rag
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Build Oliveboard Mentor knowledge base")
+    parser = argparse.ArgumentParser(description="Build Rex knowledge base")
     parser.add_argument("--folder", default="./data", help="Folder containing PDF files (default: ./data)")
     args = parser.parse_args()
 

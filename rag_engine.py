@@ -1,6 +1,6 @@
 """
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║          OLIVEBOARD MENTOR — ULTIMATE RAG ENGINE                           ║
+║                REX — ULTIMATE RAG ENGINE                                   ║
 ║                                                                              ║
 ║  INGESTION PIPELINE (run once, best quality, time doesn't matter):          ║
 ║    1. PDF loading with OCR fallback                                          ║
@@ -16,7 +16,7 @@
 ║                                                                              ║
 ║  RETRIEVAL PIPELINE (query time, production speed):                          ║
 ║    1. Query expansion: rewrites query into 3 variants (handles different     ║
-║       phrasings students use)                                                ║
+║       phrasings users ask)                                                   ║
 ║    2. Multi-vector retrieval:                                                 ║
 ║       - Dense vector search (semantic similarity)                            ║
 ║       - BM25 keyword search                                                  ║
@@ -159,7 +159,7 @@ class RAGEngine:
         possible indexes for retrieval quality.
         """
         print("\n" + "═"*60)
-        print("  OLIVEBOARD MENTOR — KNOWLEDGE BASE BUILDER")
+        print("  REX — KNOWLEDGE BASE BUILDER")
         print("═"*60)
 
         # ── Step 1: Load PDFs ─────────────────────────────────────────────────
@@ -344,10 +344,10 @@ class RAGEngine:
         return hyde_docs
 
     def _generate_hyde_question(self, text: str) -> str:
-        """Ask LLM: what exam-prep question does this passage answer?"""
-        prompt = f"""You are helping build a search index for an RBI Grade B exam preparation assistant.
+        """Ask LLM: what questions does this passage answer?"""
+        prompt = f"""You are helping build a search index for a voice AI assistant called Rex.
 
-Given this passage from study material, generate 2-3 natural student questions that this passage would answer.
+Given this passage from a document, generate 2-3 natural questions that this passage would answer.
 Write ONLY the questions, separated by newlines. No numbering, no extra text.
 
 PASSAGE:
@@ -417,13 +417,13 @@ QUESTIONS:"""
     def _expand_query(self, query: str) -> List[str]:
         """
         Query expansion: rewrite the user's question into multiple variants.
-        Students ask things in many ways — this catches all of them.
+        Users phrase things in many ways — this catches all of them.
         Returns original + 2 rewrites.
         """
         try:
-            prompt = f"""You are helping an RBI Grade B exam prep assistant retrieve relevant study material.
+            prompt = f"""You are helping a voice AI assistant called Rex retrieve relevant information from documents.
 
-Rewrite this student question into 2 alternative phrasings that mean the same thing.
+Rewrite this question into 2 alternative phrasings that mean the same thing.
 Use different vocabulary and structure. Output ONLY the 2 rewrites, one per line. No numbering.
 
 ORIGINAL: {query}
