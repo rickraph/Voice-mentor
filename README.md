@@ -2,10 +2,18 @@
 
 > Talk to your documents. Rex reads your PDFs and answers questions in a natural voice — in real time.
 
-![Rex UI](https://img.shields.io/badge/Status-Production-brightgreen)
 ![Python](https://img.shields.io/badge/Python-3.11+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.111-teal)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
+---
+
+## Screenshots
+
+<!-- Upload your screenshots to GitHub and replace these paths -->
+![Rex UI - Idle](assets/screenshot1.png)
+![Rex UI - Listening](assets/screenshot2.png)
+![Rex UI - Speaking](assets/screenshot3.png)
 
 ---
 
