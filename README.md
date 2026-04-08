@@ -10,10 +10,9 @@
 
 ## Screenshots
 
-<!-- Upload your screenshots to GitHub and replace these paths -->
-![Rex UI - Idle](assets/screenshot1.png)
-![Rex UI - Listening](assets/screenshot2.png)
-![Rex UI - Speaking](assets/screenshot3.png)
+![Rex UI](assets/1.png)
+![Rex UI](assets/2.png)
+![Rex UI](assets/3.png)
 
 ---
 
