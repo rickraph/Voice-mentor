@@ -8,3 +8,6 @@ __pycache__/
 venv/
 .python-version
 data/
+.env
+__pycache__/
+rag_analytics.csv
